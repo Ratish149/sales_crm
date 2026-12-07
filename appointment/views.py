@@ -129,22 +129,22 @@ class AppointmentListCreateView(generics.ListCreateAPIView):
                 admin_html,
             )
 
-            # --- Send Acknowledgment to User ---
-            try:
-                # Render User Acknowledgment HTML
-                user_html = render_to_string(
-                    "appointment/email/appointment_acknowledgment.html", context
-                )
+            # --- Send Acknowledgment to User (only if email provided) ---
+            if appointment.email:
+                try:
+                    user_html = render_to_string(
+                        "appointment/email/appointment_acknowledgment.html", context
+                    )
 
-                send_resend_email(
-                    appointment.email,
-                    f"Appointment Requested - {context['store_name']}",
-                    user_html,
-                )
-            except Exception as user_e:
-                print(
-                    f"Failed to send appointment acknowledgment email to user: {user_e}"
-                )
+                    send_resend_email(
+                        appointment.email,
+                        f"Appointment Requested - {context['store_name']}",
+                        user_html,
+                    )
+                except Exception as user_e:
+                    print(
+                        f"Failed to send appointment acknowledgment email to user: {user_e}"
+                    )
 
         except Exception as e:
             # Log error but don't fail the request

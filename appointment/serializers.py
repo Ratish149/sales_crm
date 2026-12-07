@@ -17,6 +17,7 @@ class AppointmentSerializer(serializers.ModelSerializer):
         required=False,
         source="reason",
     )
+    email = serializers.EmailField(required=False, allow_null=True, allow_blank=True)
 
     class Meta:
         model = Appointment
