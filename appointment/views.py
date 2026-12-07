@@ -73,6 +73,7 @@ class AppointmentListCreateView(generics.ListCreateAPIView):
             "date",
             "time",
             "status",
+            "extra_data",
             "created_at",
             "updated_at",
         )
@@ -108,6 +109,7 @@ class AppointmentListCreateView(generics.ListCreateAPIView):
                 "full_name": appointment.full_name,
                 "email": appointment.email,
                 "phone": appointment.phone,
+                "extra_data": appointment.extra_data,
                 "message": appointment.message,
                 "date": appointment.date,
                 "time": appointment.time,
@@ -155,6 +157,7 @@ class AppointmentRetrieveUpdateDestroyView(generics.RetrieveUpdateDestroyAPIView
         "full_name",
         "phone",
         "email",
+        "extra_data",
         "message",
         "reason__id",
         "reason__name",

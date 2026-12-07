@@ -31,6 +31,7 @@ class AppointmentSerializer(serializers.ModelSerializer):
             "date",
             "time",
             "status",
+            "extra_data",
             "created_at",
             "updated_at",
         ]
